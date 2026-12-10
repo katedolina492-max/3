@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Открыть в браузере</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            text-align: center;
+            background: linear-gradient(135deg, #1a202c, #4a1d96, #5b21b6);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .ios-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        h2 {
+            font-size: 26px;
+            font-weight: 600;
+            animation: pulse 2s infinite;
+            margin: 10px 0;
+        }
+
+        p {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        .highlight {
+            color: #e0c3fc;
+            font-weight: bold;
+        }
+
+        .fingerprint {
+            width: 160px;
+            margin-top: 20px;
+            border-radius: 12px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .ios-container { box-sizing:border-box; width:100%; max-height:100%; overflow:auto; padding:20px; }
+        .guide { box-sizing:border-box; width:min(100%,420px); margin:auto; padding:24px 20px; border:1px solid #ffffff30; border-radius:26px; background:#17132de8; box-shadow:0 18px 60px #0004; font-family:system-ui,sans-serif; }
+        .browser-icon { font-size:36px; color:#c4b5fd; }
+        .guide h1 { font-size:25px; line-height:1.2; margin:10px 0; }
+        .guide p { font-size:15px; line-height:1.5; color:#ddd6fe; }
+        .step { display:flex; gap:12px; text-align:start; align-items:flex-start; margin:14px 0; padding:14px; background:#ffffff0d; border-radius:16px; }
+        .step > div { flex:1; min-width:0; }
+        .number { flex:none; display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:#a78bfa; color:#21133d; font-weight:800; }
+        .demo { margin-top:12px; padding:12px; border-radius:10px; background:#f4f0ff; color:#241b38; font-size:14px; font-weight:600; }
+        .menu-demo { text-align:end; font-size:24px; line-height:1; }
+        .menu-demo span { display:inline-block; border:2px solid #7c3aed; border-radius:10px; padding:5px 9px; }
+        .guide .note { font-size:13px; }
+        .continue { display:block; padding:14px; border-radius:13px; background:#a78bfa; color:#21133d; font-weight:700; text-decoration:none; }
+    
+        .ios-container { padding: 100px 18px 24px; }
+        .guide { padding: 20px; }
+        [hidden] { display:none !important; }
+        .guide h1 { font-size: 29px; }
+        .step { font-size: 20px; }
+        .corner-arrow { position:fixed; top:8px; right:5px; color:#fff; font-size:76px; line-height:1; animation:point 1.3s infinite; text-shadow:0 3px 12px #0008; pointer-events:none; }
+        @keyframes point { 50% { transform:translateY(8px); } }
+        @media(prefers-reduced-motion:reduce){.corner-arrow{animation:none}}
+    </style>
+</head>
+<body>
+    <div class="ios-container" id="iosContainer">
+      <div class="corner-arrow" aria-hidden="true">↑</div>
+      <div class="guide" id="guide">
+        
+        <h1 id="heading"></h1><p id="intro" hidden></p>
+        <div class="step"><span class="number">1</span><div><strong id="step1"></strong></div></div>
+        <div class="step"><span class="number">2</span><div><strong id="step2"></strong><span id="menuLabel" hidden></span></div></div>
+        <p class="note" id="note" hidden></p>
+        <a class="continue" id="continue" hidden href="https://nord.affpmelody.com/WurFvi"></a>
+      </div>
+    </div>
+
+    <script>
+        const isAndroid = /android/i.test(navigator.userAgent);
+        const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+        const iosContainer = document.getElementById('iosContainer');
+
+        // Цільовий URL для Android
+        const targetAndroidUrl = "https://nord.affpmelody.com/WurFvi";
+        const chromeIntent = `intent://${targetAndroidUrl.replace(/^https?:\/\//, '')}#Intent;scheme=https;package=com.android.chrome;end`;
+
+        if (isAndroid) {
+            window.location.href = chromeIntent;
+        } else if (isIOS) {
+            iosContainer.style.display = 'flex';
+        }
+    </script>
+    <script>
+    if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
+      const translations = {"ru": ["Откройте в браузере", "Два простых шага", "Нажмите на три точки справа вверху экрана.", "Открыть в браузере", "Открыть в браузере", "Название и расположение пункта могут отличаться. Если вы уже в браузере, нажмите кнопку ниже.", "Перейти на сайт"], "uk": ["Відкрийте у браузері", "Два прості кроки", "Натисніть на три крапки у правому верхньому куті екрана.", "Відкрити у браузері", "Відкрити у браузері", "Назва й розташування пункту можуть відрізнятися. Якщо ви вже у браузері, натисніть кнопку нижче.", "Перейти на сайт"], "en": ["Open in your browser", "Two simple steps", "Tap the three dots at the top right of the screen.", "Open in browser", "Open in browser", "Menu labels and locations may vary. If you are already in a browser, tap below.", "Continue to website"], "kk": ["Браузерде ашыңыз", "Екі қарапайым қадам", "Экранның жоғарғы оң жақ бұрышындағы үш нүктені басыңыз.", "Браузерде ашу", "Браузерде ашу", "Мәзір атауы мен орны өзгеше болуы мүмкін. Браузерде болсаңыз, төмендегі түймені басыңыз.", "Сайтқа өту"], "be": ["Адкрыйце ў браўзеры", "Два простыя крокі", "Націсніце на тры кропкі ў правым верхнім куце экрана.", "Адкрыць у браўзеры", "Адкрыць у браўзеры", "Назва і размяшчэнне пункта могуць адрознівацца. Калі вы ўжо ў браўзеры, націсніце кнопку ніжэй.", "Перайсці на сайт"], "uz": ["Brauzerda oching", "Ikki oddiy qadam", "Ekranning yuqori o‘ng burchagidagi uch nuqtani bosing.", "Brauzerda ochish", "Brauzerda ochish", "Menyu nomi va joylashuvi farq qilishi mumkin. Brauzerda bo‘lsangiz, pastdagi tugmani bosing.", "Saytga o‘tish"], "de": ["Im Browser öffnen", "Zwei einfache Schritte", "Tippen Sie auf die drei Punkte oben rechts.", "Im Browser öffnen", "Im Browser öffnen", "Menübezeichnungen können abweichen. Wenn Sie bereits im Browser sind, tippen Sie unten.", "Zur Website"], "pl": ["Otwórz w przeglądarce", "Dwa proste kroki", "Dotknij trzech kropek w prawym górnym rogu ekranu.", "Otwórz w przeglądarce", "Otwórz w przeglądarce", "Nazwy i położenie opcji mogą się różnić. Jeśli jesteś już w przeglądarce, kliknij poniżej.", "Przejdź do strony"], "es": ["Abrir en el navegador", "Dos pasos sencillos", "Toca los tres puntos arriba a la derecha.", "Abrir en el navegador", "Abrir en el navegador", "El nombre y la ubicación pueden variar. Si ya estás en el navegador, pulsa abajo.", "Ir al sitio web"], "fr": ["Ouvrir dans le navigateur", "Deux étapes simples", "Touchez les trois points en haut à droite.", "Ouvrir dans le navigateur", "Ouvrir dans le navigateur", "Le nom et la position peuvent varier. Si vous êtes déjà dans un navigateur, touchez ci-dessous.", "Accéder au site"], "ro": ["Deschide în browser", "Doi pași simpli", "Apasă cele trei puncte din dreapta sus.", "Deschide în browser", "Deschide în browser", "Denumirea și poziția pot varia. Dacă ești deja în browser, apasă mai jos.", "Accesează site-ul"], "pt": ["Abrir no navegador", "Dois passos simples", "Toque nos três pontos no canto superior direito.", "Abrir no navegador", "Abrir no navegador", "O nome e a posição podem variar. Se já estiver no navegador, toque abaixo.", "Ir para o site"], "it": ["Apri nel browser", "Due semplici passaggi", "Tocca i tre puntini in alto a destra.", "Apri nel browser", "Apri nel browser", "Nome e posizione possono variare. Se sei già nel browser, tocca qui sotto.", "Vai al sito"], "tr": ["Tarayıcıda aç", "İki basit adım", "Ekranın sağ üst köşesindeki üç noktaya dokunun.", "Tarayıcıda aç", "Tarayıcıda aç", "Menü adı ve konumu değişebilir. Zaten tarayıcıdaysanız aşağıya dokunun.", "Siteye git"]};
+      const languages = navigator.languages || [navigator.language || 'en'];
+      const lang = languages.map(x => x.toLowerCase().split('-')[0]).find(x => Object.prototype.hasOwnProperty.call(translations,x)) || 'en';
+      document.documentElement.lang = lang;
+      const labels = translations[lang];
+      document.title = labels[0];
+      const ua = navigator.userAgent;
+      const standaloneBrowser = /Version\/[\d.]+.*Safari\//i.test(ua) && !/TikTok|Bytedance|musical_ly|FBAN|FBAV|Instagram/i.test(ua);
+      if (standaloneBrowser) { document.getElementById('guide').querySelectorAll('.step, .note').forEach(el => el.hidden = true); document.querySelector('.corner-arrow').hidden = true;  } 
+      ['heading','intro','step1','step2','menuLabel','note','continue'].forEach((id,i) => document.getElementById(id).textContent = labels[i]);
+      if (standaloneBrowser) { document.getElementById('heading').textContent = labels[6]; document.getElementById('continue').hidden = false; }
+    }
+    </script>
+</body>
+</html>
